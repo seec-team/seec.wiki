@@ -1,6 +1,6 @@
 Here's the current status of our recording of calls to the C Standard Library. All the functions that are ~~struck out~~ are error-checked and recorded correctly.
 
-## [complex.h](Support-for-complex.h)
+## [complex.h](Support-for-complex.h) (all supported)
 
 ## fenv.h (6/6)
 
