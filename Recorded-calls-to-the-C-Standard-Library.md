@@ -2,6 +2,8 @@ Here's the current status of our recording of calls to the C Standard Library. A
 
 ## [complex.h](Support-for-complex.h) (all supported)
 
+## [ctype.h](Support-for-ctype.h) (all supported)
+
 ## fenv.h (6/6)
 
 ### Floating point environment. (6/6)
