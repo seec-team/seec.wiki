@@ -1,19 +1,8 @@
 Here's the current status of our recording of calls to the C Standard Library. All the functions that are ~~struck out~~ are error-checked and recorded correctly.
 
 ## [complex.h](Support-for-complex.h) (all supported)
-
 ## [ctype.h](Support-for-ctype.h) (all supported)
-
-## fenv.h (6/6)
-
-### Floating point environment. (6/6)
-* ~~[fegetexceptflag](http://en.cppreference.com/w/c/numeric/fenv/feexceptflag)~~
-* ~~[fesetexceptflag](http://en.cppreference.com/w/c/numeric/fenv/feexceptflag)~~
-* ~~[fegetenv](http://en.cppreference.com/w/c/numeric/fenv/feenv)~~
-* ~~[fesetenv](http://en.cppreference.com/w/c/numeric/fenv/feenv)~~
-* ~~[feholdexcept](http://en.cppreference.com/w/c/numeric/fenv/feholdexcept)~~
-* ~~[feupdateenv](http://en.cppreference.com/w/c/numeric/fenv/feupdateenv)~~
-
+## [fenv.h](Support-for-fenv.h) (partial)
 
 ## locale.h (2/2)
 
