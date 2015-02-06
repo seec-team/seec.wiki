@@ -37,7 +37,7 @@ Functions names that are ~~struck out~~ are not yet supported.
 
 ### Communicating with the environment. (2/2)
 * [system](http://en.cppreference.com/w/c/program/system)
-* [getenv](http://en.cppreference.com/w/c/program/getenv) : May need to remove existing state.
+* [getenv](http://en.cppreference.com/w/c/program/getenv)
 
 ### Signals. (0/2)
 * ~~[signal](http://en.cppreference.com/w/c/program/signal)~~
@@ -48,8 +48,8 @@ Functions names that are ~~struck out~~ are not yet supported.
 * ~~[longjmp](http://en.cppreference.com/w/c/program/longjmp)~~
 
 ### Pseudo-random number generation. (2/2)
-* [rand](http://en.cppreference.com/w/c/numeric/random/rand) (no recording needed)
-* [srand](http://en.cppreference.com/w/c/numeric/random/srand) (no recording needed)
+* [rand](http://en.cppreference.com/w/c/numeric/random/rand)
+* [srand](http://en.cppreference.com/w/c/numeric/random/srand)
 
 ### Algorithms. (2/2)
 * [qsort](http://en.cppreference.com/w/c/algorithm/qsort)
