@@ -7,3 +7,4 @@ Welcome to the seec wiki!
 ## Developer information
 * [How to build SeeC](Building-SeeC).
 * [State of error checking and recording C standard library functions](Recorded-calls-to-the-C-Standard-Library).
+* [State of error checking and recording POSIX functions](Recorded-calls-to-POSIX-functions).
