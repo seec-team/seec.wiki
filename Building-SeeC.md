@@ -88,7 +88,7 @@ Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses
 
 `$` `mkdir` `-p` `buildpath/build/seec`  
 `$` `cd` `buildpath/build/seec`  
-`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_INSTALL=buildpath/install/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
+`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_DIR=buildpath/install/llvm/share/llvm/cmake` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
 
