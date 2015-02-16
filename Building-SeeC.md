@@ -92,7 +92,7 @@ Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses
 `$` `make`  
 `$` `make install`
 
-On Linux systems with Debian-style Multiarch support, there's a kludge that we have to manually specify the triple for SeeC's CMake scripts to correctly find the ICU libraries. We add the property `MULTIARCH` like so: `-DMULTIARCH=x86_64-linux-gnu`.
+On Linux systems with Debian-style Multiarch support, SeeC's CMake script will attempt to automatically select the Multiarch by querying `/usr/bin/dpkg-architecture`. If this fails, or you wish to override it, then you can manually specify the property `MULTIARCH` like so: `-DMULTIARCH=x86_64-linux-gnu`.
 
 
 ### Additional options.
