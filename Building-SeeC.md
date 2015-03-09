@@ -1,8 +1,8 @@
 ## Dependencies
 
 SeeC has a number of external dependencies, namely:
-* [LLVM](http://www.llvm.org/) 3.5
-* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.5
+* [LLVM](http://www.llvm.org/) 3.6
+* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.6
 * [ICU](http://site.icu-project.org/)
 * [wxWidgets](http://www.wxwidgets.org/) 3.0.0
 * [Graphviz](http://www.graphviz.org/)
@@ -10,30 +10,29 @@ SeeC has a number of external dependencies, namely:
 
 ## Getting LLVM with SeeC-Clang
 
-We are currently building with LLVM 3.5. You can directly download the [LLVM source code](http://llvm.org/releases/3.5.0/llvm-3.5.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
+We are currently building with LLVM 3.6. You can directly download the [LLVM source code](http://llvm.org/releases/3.6.0/llvm-3.6.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
-`buildpath/src/llvm-3.5.src`
+`buildpath/src/llvm-3.6.src`
 
 Next we need to get the SeeC-Clang source code and place it in:
 
-`buildpath/src/llvm-3.5.src/tools/clang`
+`buildpath/src/llvm-3.6.src/tools/clang`
 
-The release for 3.5 is available on GitHub [here](https://github.com/mheinsen/seec-clang/tree/sc_release_35). You can download the branch as a ZIP or clone the repository using Git:
+The release for 3.6 is available on GitHub [here](https://github.com/mheinsen/seec-clang/tree/sc_release_36). You can download the branch as a ZIP or clone the repository using Git:
 
-`$` `cd` `buildpath/src/llvm-3.5.src/tools`  
+`$` `cd` `buildpath/src/llvm-3.6.src/tools`  
 `$` `git` `clone` `https://github.com/mheinsen/seec-clang.git` `clang`  
 `$` `cd` `clang`  
-`$` `git` `checkout` `sc_release_35`
+`$` `git` `checkout` `sc_release_36`
 
 
 ## Building LLVM with SeeC-Clang
 
-When building LLVM and SeeC-Clang we must enable C++11. We can also disable some functionality that SeeC doesn't require. We will install to a subdirectory of our build area, because the installation is only needed to build SeeC, and we don't want to interfere with any existing LLVM/Clang installations:
+When building LLVM, we will install to a subdirectory of our build area, because the installation is only needed to build SeeC, and we don't want to interfere with any existing LLVM/Clang installations:
 
 `$` `mkdir` `-p` `buildpath/build/llvm`  
 `$` `cd` `buildpath/build/llvm`  
-`$` `buildpath/src/llvm-3.5.src/configure`
-`--enable-cxx11`
+`$` `buildpath/src/llvm-3.6.src/configure`
 `--enable-optimized`
 `--prefix=buildpath/install/llvm`  
 `$` `make` `-j4`  
