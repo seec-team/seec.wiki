@@ -4,7 +4,7 @@ SeeC has a number of external dependencies, namely:
 * [LLVM](http://www.llvm.org/) 3.6
 * [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.6
 * [ICU](http://site.icu-project.org/)
-* [wxWidgets](http://www.wxwidgets.org/) 3.0.0
+* [wxWidgets](http://www.wxwidgets.org/) 3.0.2
 * [Graphviz](http://www.graphviz.org/)
 
 
@@ -56,7 +56,7 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-SeeC currently requires version 3.0.0 of the wxWidgets libraries. When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
+SeeC currently uses version 3.0.2 of the wxWidgets libraries, [available here](http://sourceforge.net/projects/wxwindows/files/3.0.2/). When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
 
 `$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
