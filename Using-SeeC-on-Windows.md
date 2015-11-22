@@ -44,3 +44,9 @@ Please post an issue or email [mheinsen](https://github.com/mheinsen) describing
 
 If you installed SeeC using the installer (MSI), then `.seec` files should automatically be associated with the trace viewer. If you are using SeeC from a Command Prompt, then you should also be able to open the trace viewer on a particular file like so (where `myfile.seec` is the name of the trace file that you wish to open):  
 `seec-view` `myfile.seec`
+
+For the graph display of `seec-view` to work, you will need the Graphviz package installed.
+You can [download Windows packages of Graphviz from here](http://www.graphviz.org/Download_windows.php).
+For now, SeeC's trace viewer looks for the Graphviz program `dot.exe` using the `PATH` environment variable,
+and then in `C:\graphviz\bin`.
+In the future we will make the location of `dot.exe` specifiable through the settings menu.
