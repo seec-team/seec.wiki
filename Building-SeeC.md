@@ -32,8 +32,8 @@ When building LLVM, we will install to a subdirectory of our build area, because
 
 `$` `mkdir` `-p` `buildpath/build/llvm`  
 `$` `cd` `buildpath/build/llvm`  
-`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-3.7.src/`
-`$` `make`
+`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-3.7.src/`  
+`$` `make`  
 `$` `make` `install`
 
 You can find a list of additional options [in the LLVM documentation](http://llvm.org/docs/CMake.html#frequently-used-cmake-variables).
