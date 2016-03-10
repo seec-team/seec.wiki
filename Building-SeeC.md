@@ -60,7 +60,7 @@ SeeC currently uses version 3.0.2 of the wxWidgets libraries, [available here](h
 
 `$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-fPIC -fvisibility-inlines-hidden"`  
+`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-std=c++11 -fPIC -fvisibility-inlines-hidden"`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
