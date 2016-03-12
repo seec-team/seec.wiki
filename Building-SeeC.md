@@ -58,9 +58,11 @@ This should install ICU to `/usr/local`.
 
 SeeC currently uses version 3.0.2 of the wxWidgets libraries, [available here](http://sourceforge.net/projects/wxwindows/files/3.0.2/). When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
 
+We also disable some unused features (libtiff and regex) and enable wxWidgets' use of the STL.
+
 `$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CFLAGS="-fPIC"` `CXXFLAGS="-std=c++11 -fPIC -fvisibility-inlines-hidden"`  
+`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `CFLAGS="-fPIC"` `CXXFLAGS="-std=c++11 -fPIC -fvisibility-inlines-hidden"` `--without-libtiff` `--without-regex` `--enable-stl` `--prefix=buildpath/install/wxWidgets`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
@@ -68,7 +70,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 
 `$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `LDFLAGS="-stdlib=libc++"`  
+`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview`  `--without-libtiff` `--without-regex` `--enable-stl` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `LDFLAGS="-stdlib=libc++"`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
