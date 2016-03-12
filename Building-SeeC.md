@@ -1,8 +1,8 @@
 ## Dependencies
 
 SeeC has a number of external dependencies, namely:
-* [LLVM](http://www.llvm.org/) 3.7
-* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.7
+* [LLVM](http://www.llvm.org/) 3.8
+* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.8
 * [ICU](http://site.icu-project.org/)
 * [wxWidgets](http://www.wxwidgets.org/) 3.0.2
 * [Graphviz](http://www.graphviz.org/)
@@ -10,20 +10,20 @@ SeeC has a number of external dependencies, namely:
 
 ## Getting LLVM with SeeC-Clang
 
-We are currently building with LLVM 3.7. You can directly download the [LLVM source code](http://llvm.org/releases/3.7.0/llvm-3.7.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
+We are currently building with LLVM 3.8. You can directly download the [LLVM source code](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
-`buildpath/src/llvm-3.7.src`
+`buildpath/src/llvm-3.8.src`
 
 Next we need to get the SeeC-Clang source code and place it in:
 
-`buildpath/src/llvm-3.7.src/tools/clang`
+`buildpath/src/llvm-3.8.src/tools/clang`
 
-The release for 3.7 is available on GitHub [here](https://github.com/seec-team/seec-clang/archive/sc_release_37.zip). You can download the branch as a ZIP or clone the repository using Git:
+The release for 3.8 is available on GitHub [here](https://github.com/seec-team/seec-clang/archive/sc_release_38.zip). You can download the branch as a ZIP or clone the repository using Git:
 
-`$` `cd` `buildpath/src/llvm-3.7.src/tools`  
+`$` `cd` `buildpath/src/llvm-3.8.src/tools`  
 `$` `git` `clone` `https://github.com/seec-team/seec-clang.git` `clang`  
 `$` `cd` `clang`  
-`$` `git` `checkout` `sc_release_37`
+`$` `git` `checkout` `sc_release_38`
 
 
 ## Building LLVM with SeeC-Clang
@@ -75,7 +75,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 
 ## Getting SeeC
 
-Currently there are no releases of SeeC's source code. We can get the source code by cloning the GitHub repository:
+Currently there are no releases of SeeC's source code. We can get the latest source code by cloning the GitHub repository:
 
 `$` `cd` `buildpath/src`  
 `$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`
