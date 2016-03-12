@@ -1,5 +1,11 @@
 This page contains notes for SeeC's debian packaging.
 
+### Source code locations:
+[LLVM 3.8](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz)  
+[SeeC-Clang 3.8](https://github.com/seec-team/seec-clang/archive/sc_release_38.zip)  
+[SeeC master](https://github.com/seec-team/seec/archive/master.zip)  
+[SeeC development](https://github.com/seec-team/seec/archive/development.zip)  
+
 ### wxWidgets dependencies
 
 We use a rather modern version of wxWidgets, and as such it isn't supported in the Debian package repository, so we include it as part of the SeeC package and statically link it into the final binaries. We don't want to use any of wxWidgets' builtin libraries when packaging SeeC. We require the following packages for the build:
