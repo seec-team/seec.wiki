@@ -7,7 +7,7 @@ SeeC has a number of external dependencies, namely:
 * [wxWidgets](http://www.wxwidgets.org/) 3.0.2
 
 
-## Getting LLVM with SeeC-Clang
+## Getting LLVM with SeeC-Clang [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg?branch=sc_release_38)](https://travis-ci.org/seec-team/seec-clang)
 
 We are currently building with LLVM 3.8. You can directly download the [LLVM source code](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
@@ -74,7 +74,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 `$` `make` `install`
 
 
-## Getting SeeC
+## Getting SeeC [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=master)](https://travis-ci.org/seec-team/seec)
 
 Currently there are no releases of SeeC's source code. We can get the latest source code by cloning the GitHub repository:
 
