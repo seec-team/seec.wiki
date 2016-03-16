@@ -9,3 +9,8 @@ Welcome to the seec wiki!
 * [How to build SeeC](Building-SeeC).
 * [State of error checking and recording C standard library functions](Recorded-calls-to-the-C-Standard-Library).
 * [State of error checking and recording POSIX functions](Recorded-calls-to-POSIX-functions).
+
+## Status
+* SeeC-Clang: [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg)](https://travis-ci.org/seec-team/seec-clang)
+* SeeC (master): [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=master)](https://travis-ci.org/seec-team/seec)
+* SeeC (development): [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=development)](https://travis-ci.org/seec-team/seec)
