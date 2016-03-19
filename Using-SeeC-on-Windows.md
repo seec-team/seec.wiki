@@ -48,7 +48,9 @@ If you installed SeeC using the installer (MSI), then `.seec` files should autom
 For the graph display of `seec-view` to work, you will need the Graphviz package installed.
 You can [download Windows packages of Graphviz from here](http://www.graphviz.org/Download_windows.php).
 You can set the location of Graphviz's `dot.exe` through SeeC's preferences menu.
-1 In the SeeC Trace Viewer, Click _Edit_, then _Preferences_.
-2 In the Preferences menu, Click on _Graph_.
-3 Select the location of the `dot.exe` (it should be in `graphviz\bin\dot.exe`).
-4 This change will take effect the next time you start the SeeC Trace Viewer.
+
+1. In the SeeC Trace Viewer, Click _Edit_, then _Preferences_.
+2. In the Preferences menu, Click on _Graph_.
+3. Select the location of the `dot.exe` (it should be in `graphviz\bin\dot.exe`).
+4. This change will take effect the next time you start the SeeC Trace Viewer.
+
