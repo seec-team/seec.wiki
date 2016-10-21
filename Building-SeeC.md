@@ -1,28 +1,28 @@
 ## Dependencies
 
 SeeC has a number of external dependencies, namely:
-* [LLVM](http://www.llvm.org/) 3.8
-* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.8
+* [LLVM](http://www.llvm.org/) 3.9
+* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.9
 * [ICU](http://site.icu-project.org/)
-* [wxWidgets](http://www.wxwidgets.org/) 3.0.2
+* [wxWidgets](http://www.wxwidgets.org/) 3.1.0
 
 
-## Getting LLVM with SeeC-Clang [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg?branch=sc_release_38)](https://travis-ci.org/seec-team/seec-clang)
+## Getting LLVM with SeeC-Clang [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg?branch=sc_release_39)](https://travis-ci.org/seec-team/seec-clang)
 
-We are currently building with LLVM 3.8. You can directly download the [LLVM source code](http://llvm.org/releases/3.8.0/llvm-3.8.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
+We are currently building with LLVM 3.9. You can directly download the [LLVM source code](http://llvm.org/releases/3.9.0/llvm-3.9.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
-`buildpath/src/llvm-3.8.src`
+`buildpath/src/llvm-3.9.src`
 
 Next we need to get the SeeC-Clang source code and place it in:
 
-`buildpath/src/llvm-3.8.src/tools/clang`
+`buildpath/src/llvm-3.9.src/tools/clang`
 
-The release for 3.8 is available on GitHub [here](https://github.com/seec-team/seec-clang/archive/sc_release_38.zip). You can download the branch as a ZIP or clone the repository using Git:
+The release for 3.9 is available on GitHub [here](https://github.com/seec-team/seec-clang/tree/sc_release_39). You can [download the branch as a ZIP](https://github.com/seec-team/seec-clang/archive/sc_release_39.zip) or clone the repository using Git:
 
-`$` `cd` `buildpath/src/llvm-3.8.src/tools`  
+`$` `cd` `buildpath/src/llvm-3.9.src/tools`  
 `$` `git` `clone` `https://github.com/seec-team/seec-clang.git` `clang`  
 `$` `cd` `clang`  
-`$` `git` `checkout` `sc_release_38`
+`$` `git` `checkout` `sc_release_39`
 
 
 ## Building LLVM with SeeC-Clang
@@ -31,7 +31,7 @@ When building LLVM, we will install to a subdirectory of our build area, because
 
 `$` `mkdir` `-p` `buildpath/build/llvm`  
 `$` `cd` `buildpath/build/llvm`  
-`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-3.7.src/`  
+`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-3.9.src/`  
 `$` `make`  
 `$` `make` `install`
 
@@ -55,7 +55,7 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-SeeC currently uses version 3.0.2 of the wxWidgets libraries, [available here](http://sourceforge.net/projects/wxwindows/files/3.0.2/). When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
+SeeC currently uses version 3.1.0 of the wxWidgets libraries. However, we need a one-line patch (which will be in the next release of wxWidgets). You can get the patched version from [this repository](https://github.com/mheinsen/wxWidgets). When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
 
 We also disable some unused features (libtiff and regex) and enable wxWidgets' use of the STL.
 
