@@ -80,7 +80,7 @@ Currently there are no releases of SeeC's source code. We can get the latest sou
 
 `$` `cd` `buildpath/src`  
 `$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`  
-`$` `git` `submodule` `update` `--init`
+`$` `git` `submodule` `update` `--init` `--recursive`
 
 
 ## Building SeeC
