@@ -79,7 +79,8 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 Currently there are no releases of SeeC's source code. We can get the latest source code by cloning the GitHub repository:
 
 `$` `cd` `buildpath/src`  
-`$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`
+`$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`  
+`$` `git` `submodule` `update` `--init`
 
 
 ## Building SeeC
