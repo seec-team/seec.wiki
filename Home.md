@@ -13,6 +13,6 @@ Welcome to the seec wiki!
 * [Updating to a new version of LLVM and Clang](Updating-to-a-new-version-of-LLVM-and-Clang).
 
 ## Status
-* SeeC-Clang: [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg)](https://travis-ci.org/seec-team/seec-clang)
-* SeeC (master): [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=master)](https://travis-ci.org/seec-team/seec)
-* SeeC (development): [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=development)](https://travis-ci.org/seec-team/seec)
+* SeeC-Clang: Travis CI [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg)](https://travis-ci.org/seec-team/seec-clang) Appveyor [![Build status](https://ci.appveyor.com/api/projects/status/v7p9uxy7aasndkjk?svg=true)](https://ci.appveyor.com/project/mheinsen/seec-clang)
+* SeeC (master): Travis CI [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=master)](https://travis-ci.org/seec-team/seec) Appveyor [![Build status](https://ci.appveyor.com/api/projects/status/39i488vngma1m8qw/branch/master?svg=true)](https://ci.appveyor.com/project/mheinsen/seec/branch/master)
+* SeeC (development): Travis CI [![Build Status](https://travis-ci.org/seec-team/seec.svg?branch=development)](https://travis-ci.org/seec-team/seec) Appveyor [![Build status](https://ci.appveyor.com/api/projects/status/39i488vngma1m8qw/branch/development?svg=true)](https://ci.appveyor.com/project/mheinsen/seec/branch/master)
