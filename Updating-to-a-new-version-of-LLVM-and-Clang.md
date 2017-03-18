@@ -2,13 +2,15 @@ This document should outline the process for developers to update SeeC to work w
 
 Simplistically there are two things that we need to do: patch the new Clang release with the changes for SeeC-Clang, and then update SeeC's source code to work correctly (if any changes in LLVM and Clang affect SeeC's code - usually these are fairly minor). However, there is a little more work involved to ensure that the Travis CI builds work correctly.
 
-### (1) Update LLVM for Travis CI
+### (1) Update LLVM for Travis CI, Appveyor
 
 1. On repository `seec-team/llvm-with-seec-clang`, pull from LLVM's git (`http://llvm.org/git/llvm.git`)
-1. Checkout the new release e.g. `checkout release_NN`
-1. Create a new branch that will build and deploy binaries from Travis CI, e.g. `checkout -b release_NN_travis`
-1. Add the `.travis.yml` file (it will be in the previous release's branch `release_PP_travis`).
-1. [Draft a new release](https://github.com/seec-team/llvm-with-seec-clang/releases/new) for the branch `release_NN_travis`. Check [this release](https://github.com/seec-team/llvm-with-seec-clang/releases/tag/v3.9.0) for an example. Travis CI should build from the release tag and attach results for each platform to the release.
+2. Checkout the new release e.g. `checkout release_NN`
+3. Create a new branch that will build and deploy binaries from Travis CI, e.g. `checkout -b release_NN_travis`
+4. Add the `.travis.yml` file (it will be in the previous release's branch `release_PP_travis`).  
+The `_travis` branch commits can be cherry-picked in using `[first commit hash]^..[final commit hash]`
+5. [Draft a new release](https://github.com/seec-team/llvm-with-seec-clang/releases/new) for the branch `release_NN_travis`. Check [this release](https://github.com/seec-team/llvm-with-seec-clang/releases/tag/v3.9.0) for an example. Travis CI should build from the release tag and attach results for each platform to the release.
+6. Repeat steps 2-4 for Appveyor, where the branch is `release_PP_appveyor`.
 
 ### (2) Patch SeeC-Clang
 
