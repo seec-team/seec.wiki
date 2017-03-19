@@ -15,7 +15,7 @@ The `_travis` branch commits can be cherry-picked in using `[first commit hash]^
 
 ### (2) Patch SeeC-Clang
 
-1. Create a patch series between the current SeeC-Clang release and the commit that it was based on, e.g. `git format-patch -o /directory/for/patches BASE_COMMIT_HERE..HEAD`
+1. Create a patch series between the current SeeC-Clang release and the commit that it was based on, e.g. `git format-patch -o /directory/for/patches release_OO..sc_release_OO`
 1. Checkout the branch for the new Clang release, e.g. `git checkout release_NN`
 1. From this branch, create a new branch for the new SeeC-Clang release, e.g. `git checkout -b sc_release_NN`
 1. Attempt to apply the patch series, e.g. `git am --3 /directory/for/patches`. Correct any conflicts as they arise.
