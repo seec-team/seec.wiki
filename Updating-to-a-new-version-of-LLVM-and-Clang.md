@@ -32,14 +32,14 @@ The `_travis` branch commits can be cherry-picked in using `[first commit hash]^
 ### (4) Update SeeC-Clang for Travis CI
 
 1. Make sure that the LLVM release has built and deployed correctly before pushing anything to `seec-team`, because Travis CI will use the results when building `seec-clang`.
-1. Update `seec-clang`'s `.travis.yml` so that the value of `SEEC_LLVM_RELEASE_TAG` matches that tag on the new LLVM release (created in (1).5).
+1. Update `seec-clang`'s `.travis.yml` so that the value of `SEEC_LLVM_RELEASE_TAG` matches that tag on the new LLVM release (created in (1).6).
 1. Push the changes to `seec-team` and ensure that all Travis CI builds pass.
 1. [Draft a new release](https://github.com/seec-team/seec-clang/releases/new) for the branch `sc_release_NN`. Check [this release](https://github.com/seec-team/seec-clang/releases/tag/v3.9.0_1.0) for an example. Travis CI should build from the release tag and attach results for each platform to the release.
 
 ### (5) Pushing updated SeeC
 
 1. Clear [Travis CI's cache for seec builds](https://travis-ci.org/seec-team/seec/caches).
-1. Update `seec`'s `.travis.yml` file so that the value of `SEEC_LLVM_RELEASE_TAG` matches that tag on the new LLVM release (created in (1).5), and the value of `SEEC_CLANG_RELEASE_TAG` matches that tag on the new SeeC-Clang release (created in (4).4).
+1. Update `seec`'s `.travis.yml` file so that the value of `SEEC_LLVM_RELEASE_TAG` matches that tag on the new LLVM release (created in (1).6), and the value of `SEEC_CLANG_RELEASE_TAG` matches that tag on the new SeeC-Clang release (created in (4).4).
 
 ### (6) Finally
 
