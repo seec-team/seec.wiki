@@ -5,8 +5,8 @@ Simplistically there are two things that we need to do: patch the new Clang rele
 ### (1) Update LLVM for Travis CI, Appveyor
 
 1. On repository `seec-team/llvm-with-seec-clang`, pull from LLVM's git (`http://llvm.org/git/llvm.git`)
-2. Checkout the new release e.g. `checkout release_NN`
-3. Create a new branch that will build and deploy binaries from Travis CI, e.g. `checkout -b release_NN_travis`
+2. Checkout the new release e.g. `git checkout release_NN`
+3. Create a new branch that will build and deploy binaries from Travis CI, e.g. `git checkout -b release_NN_travis`
 4. Add the `.travis.yml` file (it will be in the previous release's branch `release_PP_travis`).  
 The `_travis` branch commits can be cherry-picked in using `[first commit hash]^..[final commit hash]`
 5. Update versions in `.travis.yml` (e.g. change deploy branch to `release_NN_travis`). Similarly for Appveyor's configuration files.
