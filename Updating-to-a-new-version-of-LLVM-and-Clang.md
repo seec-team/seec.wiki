@@ -29,7 +29,7 @@ The `_travis` branch commits can be cherry-picked in using `[first commit hash]^
     * `seec/tools/seec-cc/SeeCExecuteCompilerInvocation.cpp`
 1. Bump SeeC's trace format version number.
 
-### (4) Update SeeC-Clang for Travis CI
+### (4) Update SeeC-Clang for Travis CI, Appveyor
 
 1. Make sure that the LLVM release has built and deployed correctly before pushing anything to `seec-team`, because Travis CI will use the results when building `seec-clang`.
 1. Update `seec-clang`'s `.travis.yml` so that the value of `SEEC_LLVM_RELEASE_TAG` matches that tag on the new LLVM release (created in (1).6).
@@ -46,3 +46,7 @@ The `_travis` branch commits can be cherry-picked in using `[first commit hash]^
 1. Update `llvm-with-seec-clang`'s default branch [here](https://github.com/seec-team/llvm-with-seec-clang/settings/branches).
 1. Update `seec-clang`'s default branch [here](https://github.com/seec-team/seec-clang/settings/branches).
 1. Update the [build instructions](https://github.com/seec-team/seec/wiki/Building-SeeC).
+
+### Notes
+
+- Appveyor cache can be cleared using a JavaScript console on the Appveyor site: `$.ajax({ url: 'https://ci.appveyor.com/api/projects/<username>/<project>/buildcache', type: 'DELETE'});`
