@@ -55,13 +55,13 @@ This should install ICU to `/usr/local`.
 
 ## Building wxWidgets
 
-SeeC currently uses version 3.1.0 of the wxWidgets libraries. However, we need a one-line patch (which will be in the next release of wxWidgets). You can get the patched version from [this repository](https://github.com/mheinsen/wxWidgets). When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). SeeC creates a shared library that statically links in some wxWidgets libraries, so we must compile with `-fPIC`. SeeC uses the C++ flags from the LLVM/Clang build, so we must ensure that wxWidgets is built with the same visibility settings: currently this means that we need to specify `-fvisibility-inlines-hidden`, but you can check that this matches your build of LLVM/Clang by running `llvm-config --cxxflags`.
+SeeC currently uses [version 3.1.1 of wxWidgets](https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1). When configuring the build we must enable WebView, and we can disable shared libraries (SeeC statically links to wxWidgets). We must ensure that wxWidgets uses the same visibility settings as LLVM, Clang, and SeeC: currently this means specifying `-fvisibility-inlines-hidden`.
 
 We also disable some unused features (libtiff and regex) and enable wxWidgets' use of the STL.
 
 `$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `CFLAGS="-fPIC"` `CXXFLAGS="-std=c++11 -fPIC -fvisibility-inlines-hidden"` `--without-libtiff` `--without-regex` `--enable-stl` `--prefix=buildpath/install/wxWidgets`  
+`$` `buildpath/src/wxWidgets/configure` `--disable-shared` `--enable-webview` `CXXFLAGS="-std=c++11 -fvisibility-inlines-hidden"` `--without-libtiff` `--without-regex` `--enable-stl` `--prefix=buildpath/install/wxWidgets`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
@@ -69,7 +69,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 
 `$` `mkdir` `-p` `buildpath/build/wxWidgets`  
 `$` `cd` `buildpath/build/wxWidgets`  
-`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview`  `--without-libtiff` `--without-regex` `--enable-stl` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `OBJCXXFLAGS="-fPIC -std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `LDFLAGS="-stdlib=libc++"`  
+`$` `buildpath/src/wxWidgets/configure` `--with-osx_cocoa` `--with-macosx-version-min=10.7` `--disable-shared` `--enable-webview`  `--without-libtiff` `--without-regex` `--enable-stl` `--prefix=buildpath/install/wxWidgets` `CC="clang"` `CXX="clang++"` `CXXFLAGS="-std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `OBJCXXFLAGS="-std=c++11 -stdlib=libc++ -fvisibility-inlines-hidden"` `LDFLAGS="-stdlib=libc++"`  
 `$` `make` `-j4`  
 `$` `make` `install`
 
