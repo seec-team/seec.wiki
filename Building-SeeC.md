@@ -4,7 +4,8 @@ SeeC has a number of external dependencies, namely:
 * [LLVM](http://www.llvm.org/) 3.9
 * [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.9
 * [ICU](http://site.icu-project.org/)
-* [wxWidgets](http://www.wxwidgets.org/) 3.1.0
+* [wxWidgets](http://www.wxwidgets.org/) 3.1.1
+* [libcurl](https://curl.haxx.se/libcurl/)
 
 
 ## Getting LLVM with SeeC-Clang [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg?branch=sc_release_39)](https://travis-ci.org/seec-team/seec-clang)
