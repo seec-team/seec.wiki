@@ -1,29 +1,27 @@
 ## Dependencies
 
 SeeC has a number of external dependencies, namely:
-* [LLVM](http://www.llvm.org/) 3.9
-* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 3.9
+* [LLVM](http://www.llvm.org/) 6
+* [SeeC-Clang](https://github.com/mheinsen/seec-clang) (a slightly modified version of [Clang](http://clang.llvm.org/)) 6
 * [ICU](http://site.icu-project.org/)
 * [wxWidgets](http://www.wxwidgets.org/) 3.1.1
 * [libcurl](https://curl.haxx.se/libcurl/)
 
 
-## Getting LLVM with SeeC-Clang [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg?branch=sc_release_39)](https://travis-ci.org/seec-team/seec-clang)
+## Getting LLVM with SeeC-Clang [![Build Status](https://travis-ci.org/seec-team/seec-clang.svg?branch=sc_release_60)](https://travis-ci.org/seec-team/seec-clang)
 
-We are currently building with LLVM 3.9. You can directly download the [LLVM source code](http://llvm.org/releases/3.9.0/llvm-3.9.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
+We are currently building with LLVM 6. You can directly download the [LLVM source code](http://releases.llvm.org/6.0.0/llvm-6.0.0.src.tar.xz) for this release. We are going to be building outside of the source tree, and installing LLVM and SeeC-Clang into an intermediate location so that we can use them when building SeeC, so we'll extract the LLVM source code into a subdirectory of our build area:
 
-`buildpath/src/llvm-3.9.src`
+`buildpath/src/llvm-6.src`
 
 Next we need to get the SeeC-Clang source code and place it in:
 
-`buildpath/src/llvm-3.9.src/tools/clang`
+`buildpath/src/llvm-6.src/tools/clang`
 
-The release for 3.9 is available on GitHub [here](https://github.com/seec-team/seec-clang/tree/sc_release_39). You can [download the branch as a ZIP](https://github.com/seec-team/seec-clang/archive/sc_release_39.zip) or clone the repository using Git:
+The release for 6 is available on GitHub [here](https://github.com/seec-team/seec-clang/tree/sc_release_60). You can [download the branch as a ZIP](https://github.com/seec-team/seec-clang/archive/sc_release_60.zip) or clone the repository using Git:
 
-`$` `cd` `buildpath/src/llvm-3.9.src/tools`  
-`$` `git` `clone` `https://github.com/seec-team/seec-clang.git` `clang`  
-`$` `cd` `clang`  
-`$` `git` `checkout` `sc_release_39`
+`$` `cd` `buildpath/src/llvm-6.src/tools`  
+`$` `git` `clone` `-b` `sc_release_60` `https://github.com/seec-team/seec-clang.git` `clang`  
 
 
 ## Building LLVM with SeeC-Clang
@@ -32,16 +30,17 @@ When building LLVM, we will install to a subdirectory of our build area, because
 
 `$` `mkdir` `-p` `buildpath/build/llvm`  
 `$` `cd` `buildpath/build/llvm`  
-`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-3.9.src/`  
+`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-6.src/`  
 `$` `make`  
 `$` `make` `install`
 
-You can find a list of additional options [in the LLVM documentation](http://llvm.org/docs/CMake.html#frequently-used-cmake-variables).
+You can find a list of additional options [in the LLVM documentation](http://llvm.org/docs/CMake.html#frequently-used-cmake-variables).  
 
 
 ## Building ICU
 
-If you're building on Linux then your distribution may offer prebuilt ICU development packages. Otherwise you will have to build from source.
+If you're building on Linux then your distribution probably offers prebuilt ICU development packages. For example, on systems using APT for package management:  
+`$` `apt-get` `install` `libicu-dev`  
 
 If you're building on Mac OS X then you will have to build ICU from source. Get the source from the [ICU site](http://site.icu-project.org/download), extract it to wherever you would like to build ICU, then:
 
@@ -80,8 +79,7 @@ For Mac OS X, we also need to specify that we want the build to use Cocoa, and t
 Currently there are no releases of SeeC's source code. We can get the latest source code by cloning the GitHub repository:
 
 `$` `cd` `buildpath/src`  
-`$` `git` `clone` `https://github.com/mheinsen/seec.git` `seec`  
-`$` `git` `submodule` `update` `--init` `--recursive`
+`$` `git` `clone` `--recurse-submodules` `https://github.com/mheinsen/seec.git` `seec`  
 
 
 ## Building SeeC
