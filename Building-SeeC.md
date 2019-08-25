@@ -30,7 +30,7 @@ When building LLVM, we will install to a subdirectory of our build area, because
 
 `$` `mkdir` `-p` `buildpath/build/llvm`  
 `$` `cd` `buildpath/build/llvm`  
-`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `buildpath/src/llvm-6.src/`  
+`$` `cmake` `-G` `"Unix Makefiles"` `-DCMAKE_INSTALL_PREFIX=buildpath/install/llvm` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_ENABLE_EH=true` `-DLLVM_ENABLE_PIC=true` `-DLLVM_ENABLE_RTTI=true` `-DLLVM_INCLUDE_TESTS=off` `-DCLANG_BUILD_TOOLS=off` `-DCLANG_ENABLE_ARCMT=off` `-DCLANG_ENABLE_STATIC_ANALYZER=off` `-DCLANG_INCLUDE_TESTS=off` `buildpath/src/llvm-6.src/`  
 `$` `make`  
 `$` `make` `install`
 
@@ -88,7 +88,7 @@ Now that we have all of SeeC's dependencies, we can build SeeC itself. SeeC uses
 
 `$` `mkdir` `-p` `buildpath/build/seec`  
 `$` `cd` `buildpath/build/seec`  
-`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_DIR=buildpath/install/llvm/lib/cmake/llvm` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
+`$` `cmake` `-DCMAKE_BUILD_TYPE=Release` `-DLLVM_DIR=buildpath/install/llvm/lib/cmake/llvm` `-DClang_DIR=`buildpath/install/llvm/lib/cmake/clang` `-DWX_INSTALL=buildpath/install/wxWidgets` `-DICU_INSTALL=path/to/icu/install` `buildpath/src/seec`  
 `$` `make`  
 `$` `make install`
 
